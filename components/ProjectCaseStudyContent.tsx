@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { ExternalLink, ArrowLeft } from "lucide-react";
+import { ExternalLink, ArrowLeft, ArrowDown } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/data/projects";
 import { projectClassificationLabels } from "@/data/projects";
+import EnglishOnlyNote from "@/components/EnglishOnlyNote";
 
 export default function ProjectCaseStudyContent({ project }: { project: Project }) {
   const study = project.caseStudy;
   if (!study) return null;
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    // The write-up is English whatever the UI language, so screen readers use English pronunciation.
+    <article lang="en" className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <Link
         href="/projects"
         className="inline-flex items-center gap-2 text-sm text-[var(--color-text-muted)] hover:text-accent"
@@ -19,6 +21,7 @@ export default function ProjectCaseStudyContent({ project }: { project: Project 
       </Link>
 
       <header className="mt-8 border-b border-[var(--color-border)] pb-8">
+        <EnglishOnlyNote className="mb-4" />
         <p className="eyebrow">
           {projectClassificationLabels[project.classification]}
         </p>
@@ -74,6 +77,30 @@ export default function ProjectCaseStudyContent({ project }: { project: Project 
           </p>
         </section>
 
+        {study.architecture && (
+          <section>
+            <h2 className="text-xl font-semibold text-foreground">How it fits together</h2>
+            <ol className="mt-4">
+              {study.architecture.map((step, index) => (
+                <li key={step.label}>
+                  <div className="rounded-lg border border-[var(--color-border)] px-4 py-3">
+                    <p className="font-medium text-foreground">{step.label}</p>
+                    <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                      {step.detail}
+                    </p>
+                  </div>
+                  {index < study.architecture!.length - 1 && (
+                    <ArrowDown
+                      aria-hidden="true"
+                      className="mx-auto my-1 h-4 w-4 text-[var(--color-text-muted)]"
+                    />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
         <section>
           <h2 className="text-xl font-semibold text-foreground">
             Key engineering decisions
@@ -116,6 +143,29 @@ export default function ProjectCaseStudyContent({ project }: { project: Project 
             {study.reliability}
           </p>
         </section>
+
+        {study.incidents && (
+          <section>
+            <h2 className="text-xl font-semibold text-foreground">
+              What broke and how I fixed it
+            </h2>
+            <div className="mt-4 space-y-4">
+              {study.incidents.map((incident) => (
+                <div
+                  key={incident.title}
+                  className="rounded-lg border border-[var(--color-border)] px-4 py-3"
+                >
+                  <h3 className="font-medium text-foreground">{incident.title}</h3>
+                  <p className="mt-2 text-[var(--color-text-secondary)]">{incident.what}</p>
+                  <p className="mt-2 text-[var(--color-text-secondary)]">
+                    <span className="font-medium text-foreground">Fix: </span>
+                    {incident.fix}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section>
           <h2 className="text-xl font-semibold text-foreground">Results and lessons</h2>

@@ -2,7 +2,9 @@
 
 import { useState, FormEvent } from "react";
 import { Send, Loader2 } from "lucide-react";
+import { profile } from "@/data/profile";
 import { useLanguage } from "@/hooks/useLanguage";
+import { trackContactSubmit } from "@/lib/siteEvents";
 import { setVisitorName } from "@/lib/visitor";
 
 export default function ContactForm() {
@@ -18,22 +20,31 @@ export default function ContactForm() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
 
+    let res: Response;
     try {
-      const res = await fetch("/api/contact", {
+      res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-
-      if (!res.ok) throw new Error("Failed");
-      if (typeof data.name === "string") {
-        setVisitorName(data.name);
-      }
-      setStatus("success");
-      form.reset();
     } catch {
+      trackContactSubmit("error", "network");
       setStatus("error");
+      return;
     }
+
+    if (!res.ok) {
+      trackContactSubmit("error", res.status);
+      setStatus("error");
+      return;
+    }
+
+    trackContactSubmit("success");
+    if (typeof data.name === "string") {
+      setVisitorName(data.name);
+    }
+    setStatus("success");
+    form.reset();
   }
 
   return (
@@ -80,6 +91,12 @@ export default function ContactForm() {
         />
       </div>
 
+      {/* Honeypot: off-screen and skipped by keyboard and screen readers, so only bots fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <button
         type="submit"
         disabled={status === "loading"}
@@ -108,7 +125,10 @@ export default function ContactForm() {
           style={{ color: "var(--color-danger)" }}
           role="alert"
         >
-          {t.contact.error}
+          {t.contact.error}{" "}
+          <a href={`mailto:${profile.email}`} className="underline">
+            {profile.email}
+          </a>
         </p>
       )}
     </form>

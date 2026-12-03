@@ -17,6 +17,7 @@ export const translations = {
       contact: "Discuss a Platform Role",
       projects: "View Selected Engineering Work",
       portfolio: "Portfolio",
+      now: "Now:",
     },
     home: {
       about: "About",
@@ -43,7 +44,7 @@ export const translations = {
     experience: {
       title: "Experience",
       description:
-        "Outcome-focused roles across platform engineering, cloud infrastructure, and site reliability at Gartner, Microsoft, and Aflac.",
+        "Outcome-focused roles across platform engineering, cloud infrastructure, and site reliability at CIE LTD (founder), Gartner, Microsoft, and Aflac.",
       timeline: "Timeline",
       allRoles: "All Roles",
     },
@@ -55,6 +56,7 @@ export const translations = {
       demo: "Demo",
       caseStudy: "Read case study",
       caseStudyOnly: "Case study (no public repo)",
+      englishOnly: "Project write-ups are in English only.",
     },
     skills: {
       title: "Skills",
@@ -67,7 +69,7 @@ export const translations = {
     contact: {
       title: "Contact Me",
       description:
-        "Open to Senior Platform Engineer and related SRE, cloud, and infrastructure roles. Prefer email - I typically respond within 1-2 business days.",
+        "Open to senior software, platform, SRE, cloud, and production AI roles. Prefer email - I typically respond within 1-2 business days.",
       getInTouch: "Get in Touch",
       directContact: "Direct Contact",
       social: "Social",
@@ -79,7 +81,7 @@ export const translations = {
       message: "Message",
       send: "Send Message",
       success: "Message sent successfully!",
-      error: "Failed to send message. Please try again.",
+      error: "Your message could not be sent. Please email me directly at",
       considering:
         "Currently considering platform engineering, SRE, cloud infrastructure, and production AI platform roles.",
       preferredChannel: "Preferred channel: email",
@@ -92,7 +94,7 @@ export const translations = {
         `Hi! Ask me about ${name}'s experience, skills, or contact info.`,
       placeholder: "Ask a question...",
       experience: (title: string) =>
-        `I have experience at Gartner, Microsoft, and Aflac as a ${title}.`,
+        `I founded CIE LTD (Askel and InboxLink) and have experience at Gartner, Microsoft, and Aflac as a ${title}.`,
       skills:
         "My core skills include platform and cloud engineering (AWS, Azure, GCP), infrastructure automation (Terraform, Ansible, GitOps), reliability/observability, backend systems (Python, Go), and production AI workflows.",
       contact: (email: string, linkedin: string) =>
@@ -108,7 +110,7 @@ export const translations = {
     cta: {
       title: "Let's build something reliable together",
       description:
-        "Open to Senior Platform Engineer and related SRE, cloud, and infrastructure roles. Reach out to discuss your team or a project.",
+        "Open to senior software, platform, SRE, cloud, and production AI roles. Reach out to discuss your team or a project.",
       contact: "Discuss a Platform Engineering Role",
     },
     resumeDownload: {
@@ -143,6 +145,7 @@ export const translations = {
       contact: "Discuter d'un poste plateforme",
       projects: "Voir les travaux sélectionnés",
       portfolio: "Portfolio",
+      now: "En ce moment :",
     },
     home: {
       about: "À propos",
@@ -169,7 +172,7 @@ export const translations = {
     experience: {
       title: "Expérience",
       description:
-        "Rôles axés sur les résultats en ingénierie de plateforme, cloud et fiabilité chez Gartner, Microsoft et Aflac.",
+        "Rôles axés sur les résultats en ingénierie de plateforme, cloud et fiabilité chez CIE LTD (fondateur), Gartner, Microsoft et Aflac.",
       timeline: "Chronologie",
       allRoles: "Tous les postes",
     },
@@ -181,6 +184,7 @@ export const translations = {
       demo: "Démo",
       caseStudy: "Lire l'étude de cas",
       caseStudyOnly: "Étude de cas (pas de dépôt public)",
+      englishOnly: "Les descriptions de projets sont disponibles en anglais uniquement.",
     },
     skills: {
       title: "Compétences",
@@ -193,7 +197,7 @@ export const translations = {
     contact: {
       title: "Me contacter",
       description:
-        "Ouvert aux postes Senior Platform Engineer, SRE, cloud et infrastructure. Préférez l'e-mail - réponse sous 1 à 2 jours ouvrés.",
+        "Ouvert aux postes senior en logiciel, plateforme, SRE, cloud et IA en production. Préférez l'e-mail - réponse sous 1 à 2 jours ouvrés.",
       getInTouch: "Envoyer un message",
       directContact: "Contact direct",
       social: "Réseaux sociaux",
@@ -205,7 +209,7 @@ export const translations = {
       message: "Message",
       send: "Envoyer",
       success: "Message envoyé avec succès !",
-      error: "Échec de l'envoi. Veuillez réessayer.",
+      error: "Votre message n'a pas pu être envoyé. Écrivez-moi directement à",
       considering:
         "Ouvert aux postes en ingénierie de plateforme, SRE, cloud et IA en production.",
       preferredChannel: "Canal préféré : e-mail",
@@ -218,7 +222,7 @@ export const translations = {
         `Bonjour ! Posez-moi des questions sur l'expérience, les compétences ou le contact de ${name}.`,
       placeholder: "Posez une question...",
       experience: (title: string) =>
-        `J'ai de l'expérience chez Gartner, Microsoft et Aflac en tant que ${title}.`,
+        `J'ai fondé CIE LTD (Askel et InboxLink) et j'ai de l'expérience chez Gartner, Microsoft et Aflac en tant que ${title}.`,
       skills:
         "Mes compétences principales couvrent la plateforme et le cloud (AWS, Azure, GCP), l'automatisation (Terraform, Ansible, GitOps), la fiabilité, le backend (Python, Go) et l'IA en production.",
       contact: (email: string, linkedin: string) =>
@@ -234,7 +238,7 @@ export const translations = {
     cta: {
       title: "Construisons quelque chose de fiable ensemble",
       description:
-        "Ouvert aux postes Senior Platform Engineer, SRE, cloud et infrastructure. Contactez-moi pour discuter de votre équipe ou d'un projet.",
+        "Ouvert aux postes senior en logiciel, plateforme, SRE, cloud et IA en production. Contactez-moi pour discuter de votre équipe ou d'un projet.",
       contact: "Discuter d'un rôle plateforme",
     },
     resumeDownload: {
