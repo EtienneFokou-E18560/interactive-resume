@@ -14,7 +14,7 @@ Owner local (`NEXT_PUBLIC_LAB_WS_URL`) and invite (`LAB_INVITE_CODE` + cookie) p
 
 ## Anonymous bucket
 
-Middleware sets an httpOnly `lab_bucket` UUID on `/terminal` and `/api/lab/*`. Visitors are included when:
+The proxy (`proxy.ts`) sets an httpOnly `lab_bucket` UUID on `/terminal` and `/api/lab/*`. Visitors are included when:
 
 ```text
 LAB_PUBLIC_ENABLED=1
